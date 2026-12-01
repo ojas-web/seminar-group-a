@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Characters — Cast Introduction</title>
+  <title>Seminar Group - A</title>
   <style>
     /* ========================================================================
        1. REGISTERED @PROPERTY CUSTOM PROPERTIES & DESIGN TOKENS
@@ -17,12 +17,6 @@
     @property --rainbow-shift {
       syntax: '<percentage>';
       initial-value: 0%;
-      inherits: false;
-    }
-
-    @property --sunbeam-angle {
-      syntax: '<angle>';
-      initial-value: -24deg;
       inherits: false;
     }
 
@@ -213,499 +207,17 @@
       width: 100%;
       max-width: 1280px;
       margin: 0 auto;
-      padding: clamp(5.25rem, 8vw, 6.75rem) clamp(1.15rem, 4vw, 2.5rem) clamp(4rem, 8vw, 6rem);
+      padding: clamp(3rem, 7vw, 5.5rem) clamp(1.15rem, 4vw, 2.5rem) clamp(4rem, 8vw, 6rem);
     }
 
-    /* ========================================================================
-       4B. FLOATING PAGE SWITCHER BAR & MULTI-VIEW TRANSITIONS
-       ======================================================================== */
-    .page-switcher-wrap {
-      position: fixed;
-      top: 0.9rem;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 90;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem;
-      border-radius: var(--radius-pill);
-      background: rgba(9, 12, 22, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    .page-tab {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.52rem 1.05rem;
-      border: 1px solid transparent;
-      border-radius: var(--radius-pill);
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      white-space: nowrap;
-      transition:
-        color 0.3s ease,
-        background-color 0.3s ease,
-        border-color 0.3s ease,
-        transform 0.35s var(--ease-spring),
-        box-shadow 0.35s ease;
-    }
-
-    .page-tab:hover {
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .page-tab:focus-visible {
-      outline: 2px solid var(--neon-cyan);
-      outline-offset: 2px;
-    }
-
-    .page-tab[aria-selected="true"] {
-      color: #060913;
-      background: linear-gradient(120deg, var(--neon-cyan), var(--neon-mint));
-      border-color: rgba(255, 255, 255, 0.35);
-      box-shadow: 0 0 20px rgba(24, 255, 255, 0.38);
-      transform: translateY(-1px);
-    }
-
-    .page-tab__num {
-      display: inline-grid;
-      place-items: center;
-      width: 1.25rem;
-      height: 1.25rem;
-      border-radius: 50%;
-      font-size: 0.68rem;
-      font-weight: 800;
-      background: rgba(255, 255, 255, 0.1);
-      color: inherit;
-    }
-
-    .page-tab[aria-selected="true"] .page-tab__num {
-      background: rgba(5, 8, 16, 0.22);
-    }
-
-    @keyframes viewReveal {
+    @keyframes heroFadeUp {
       from {
         opacity: 0;
-        transform: translateY(18px) scale(0.99);
-        filter: blur(6px);
+        transform: translateY(22px);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-      }
-    }
-
-    .page-view {
-      display: none;
-    }
-
-    .page-view.is-active {
-      display: block;
-      animation: viewReveal 0.65s var(--ease-out-expo) both;
-    }
-
-    /* ========================================================================
-       4C. PAGE 2: VERANDA COURTYARD ARTWORK & AMBIENT ANIMATIONS
-       ======================================================================== */
-    @keyframes sunbeamSweep {
-      0%, 100% {
-        opacity: 0.28;
-        transform: translateX(-3%) skewX(-18deg);
-      }
-      50% {
-        opacity: 0.56;
-        transform: translateX(4%) skewX(-14deg);
-      }
-    }
-
-    @keyframes breezeDrift {
-      0%, 100% {
-        transform: translate3d(0, 0, 0) rotate(0deg);
-      }
-      50% {
-        transform: translate3d(14px, -7px, 0) rotate(1.2deg);
-      }
-    }
-
-    @keyframes floatingFeather {
-      0% {
-        opacity: 0;
-        transform: translate3d(-12px, -16px, 0) rotate(-18deg) scale(0.85);
-      }
-      18% {
-        opacity: 0.85;
-      }
-      55% {
-        opacity: 0.75;
-        transform: translate3d(38px, 42px, 0) rotate(22deg) scale(1);
-      }
-      88% {
-        opacity: 0.35;
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(76px, 95px, 0) rotate(48deg) scale(0.9);
-      }
-    }
-
-    @keyframes warmEmberPulse {
-      0%, 100% {
-        box-shadow:
-          0 26px 70px -16px rgba(0, 0, 0, 0.85),
-          0 0 42px -10px rgba(255, 168, 76, 0.24);
-      }
-      50% {
-        box-shadow:
-          0 30px 78px -16px rgba(0, 0, 0, 0.88),
-          0 0 56px -8px rgba(255, 188, 92, 0.38);
-      }
-    }
-
-    .scene-hero {
-      text-align: center;
-      max-width: 820px;
-      margin: 0 auto clamp(2rem, 4.5vw, 3rem);
-    }
-
-    .scene-title {
-      font-size: clamp(2.25rem, 6vw, 4.1rem);
-      font-weight: 800;
-      letter-spacing: -0.038em;
-      line-height: 1.06;
-      background: linear-gradient(
-        130deg,
-        #fff7e6 0%,
-        #ffd180 45%,
-        var(--neon-mint) 100%
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .scene-subtitle {
-      margin: 0.9rem auto 0;
-      max-width: 62ch;
-      font-size: clamp(0.95rem, 1.75vw, 1.08rem);
-      color: var(--text-secondary);
-    }
-
-    .artwork-showcase {
-      position: relative;
-      border-radius: 26px;
-      padding: clamp(0.65rem, 1.6vw, 1.15rem);
-      background: linear-gradient(
-        145deg,
-        rgba(255, 206, 130, 0.24),
-        rgba(24, 255, 255, 0.12) 48%,
-        rgba(255, 46, 147, 0.18) 100%
-      );
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      animation: warmEmberPulse 6s ease-in-out infinite;
-    }
-
-    .artwork-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      min-height: 260px;
-      border-radius: 20px;
-      overflow: hidden;
-      background: #14100d;
-      cursor: zoom-in;
-      isolation: isolate;
-    }
-
-    .artwork-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transform: scale(1.01);
-      transition: transform 0.8s var(--ease-out-expo), filter 0.6s ease;
-    }
-
-    .artwork-frame:hover .artwork-img {
-      transform: scale(1.035);
-      filter: contrast(1.04) saturate(1.07);
-    }
-
-    /* Animated warm veranda sunlight sweep across the artwork */
-    .artwork-sunbeam {
-      position: absolute;
-      inset: -15% -20%;
-      background: linear-gradient(
-        112deg,
-        transparent 28%,
-        rgba(255, 224, 158, 0.14) 44%,
-        rgba(255, 245, 214, 0.26) 50%,
-        rgba(255, 198, 120, 0.12) 56%,
-        transparent 72%
-      );
-      pointer-events: none;
-      z-index: 2;
-      mix-blend-mode: screen;
-      animation: sunbeamSweep 8.5s ease-in-out infinite;
-    }
-
-    /* Gentle courtyard breeze shimmer & floating bird feathers */
-    .artwork-breeze-veil {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        ellipse 65% 50% at 74% 38%,
-        rgba(255, 145, 195, 0.11),
-        rgba(120, 255, 210, 0.06) 55%,
-        transparent 80%
-      );
-      pointer-events: none;
-      z-index: 2;
-      animation: breezeDrift 7s ease-in-out infinite;
-    }
-
-    .artwork-feather {
-      position: absolute;
-      z-index: 3;
-      pointer-events: none;
-      opacity: 0;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
-      animation: floatingFeather var(--feather-duration, 9s) ease-in-out var(--feather-delay, 0s) infinite;
-    }
-
-    .artwork-feather--one {
-      top: 24%;
-      left: 58%;
-      --feather-duration: 9.5s;
-      --feather-delay: 0s;
-    }
-
-    .artwork-feather--two {
-      top: 32%;
-      left: 68%;
-      --feather-duration: 11s;
-      --feather-delay: 3.4s;
-    }
-
-    .artwork-feather--three {
-      top: 44%;
-      left: 48%;
-      --feather-duration: 10.2s;
-      --feather-delay: 6.2s;
-    }
-
-    .artwork-overlay-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 4;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 1rem 1.25rem;
-      background: linear-gradient(
-        to top,
-        rgba(7, 8, 13, 0.88) 0%,
-        rgba(7, 8, 13, 0.45) 65%,
-        transparent 100%
-      );
-    }
-
-    .artwork-caption-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #fff6e5;
-    }
-
-    .artwork-zoom-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.5rem 0.95rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(12, 16, 28, 0.78);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(10px);
-      transition:
-        background-color 0.25s ease,
-        transform 0.3s var(--ease-spring),
-        border-color 0.25s ease;
-    }
-
-    .artwork-zoom-btn:hover {
-      background: var(--neon-cyan);
-      color: #060913;
-      border-color: var(--neon-cyan);
-      transform: translateY(-2px);
-    }
-
-    .scene-details-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
-      gap: 1.15rem;
-      margin-top: 1.65rem;
-    }
-
-    .scene-note-card {
-      padding: 1.2rem 1.35rem;
-      border-radius: 18px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transition: transform 0.35s var(--ease-spring), border-color 0.3s ease;
-    }
-
-    .scene-note-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 209, 128, 0.38);
-    }
-
-    .scene-note-card__tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #ffd180;
-      margin-bottom: 0.35rem;
-    }
-
-    .scene-note-card__title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 0.3rem;
-    }
-
-    .scene-note-card__desc {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-    }
-
-    /* ========================================================================
-       4D. FULLSCREEN ARTWORK LIGHTBOX MODAL
-       ======================================================================== */
-    .lightbox-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(1rem, 3.5vw, 2.5rem);
-      background: rgba(3, 4, 9, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      opacity: 0;
-      transition: opacity 0.35s ease;
-    }
-
-    .lightbox-modal.is-open {
-      display: flex;
-      opacity: 1;
-    }
-
-    .lightbox-dialog {
-      position: relative;
-      width: min(1140px, 100%);
-      max-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      padding: 1rem;
-      border-radius: 24px;
-      background: rgba(14, 18, 30, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
-    }
-
-    .lightbox-img-wrap {
-      position: relative;
-      overflow: hidden;
-      border-radius: 16px;
-      background: #0a0908;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .lightbox-img {
-      width: 100%;
-      max-height: 75vh;
-      object-fit: contain;
-      display: block;
-    }
-
-    .lightbox-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0 0.25rem;
-    }
-
-    .lightbox-caption {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    .lightbox-close-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.5rem 1.05rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.25s ease, transform 0.25s ease;
-    }
-
-    .lightbox-close-btn:hover {
-      background: rgba(255, 46, 147, 0.28);
-      border-color: var(--neon-magenta);
-      transform: scale(1.03);
-    }
-
-    @media (max-width: 520px) {
-      .page-tab {
-        padding: 0.48rem 0.78rem;
-        font-size: 0.76rem;
-      }
-      .artwork-overlay-bar {
-        padding: 0.75rem 0.9rem;
+        transform: translateY(0);
       }
     }
 
@@ -1174,7 +686,585 @@
     }
 
     /* ========================================================================
-       9. REDUCED MOTION ACCESSIBILITY
+       9. MULTI-PAGE NAVIGATION BAR & PAGE VIEW TRANSITIONS
+       ======================================================================== */
+    .page-nav-wrap {
+      position: sticky;
+      top: 1rem;
+      z-index: 60;
+      display: flex;
+      justify-content: center;
+      margin-bottom: clamp(1.75rem, 3.5vw, 2.6rem);
+      pointer-events: none;
+    }
+
+    .page-nav {
+      pointer-events: auto;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem;
+      border-radius: var(--radius-pill);
+      background: rgba(11, 14, 24, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      box-shadow:
+        0 16px 40px -10px rgba(0, 0, 0, 0.78),
+        0 0 24px rgba(24, 255, 255, 0.12);
+    }
+
+    .page-nav__btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.62rem 1.25rem;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition:
+        color 0.3s ease,
+        background-color 0.3s ease,
+        transform 0.35s var(--ease-spring),
+        box-shadow 0.35s ease;
+    }
+
+    .page-nav__btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .page-nav__btn[aria-selected="true"] {
+      color: #05060b;
+      background: linear-gradient(135deg, #ffffff 0%, var(--neon-cyan) 100%);
+      box-shadow: 0 0 22px rgba(24, 255, 255, 0.42);
+    }
+
+    .page-nav__step {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      opacity: 0.75;
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.is-active {
+      display: block;
+      animation: pageReveal 0.65s var(--ease-out-expo) both;
+    }
+
+    /* ========================================================================
+       10. MAIN STORY PAGE — CINEMATIC ARTWORK STAGE & AMBIENT ANIMATIONS
+       ======================================================================== */
+    @keyframes sunbeamSway {
+      0%, 100% {
+        opacity: 0.22;
+        transform: translate3d(-2%, -1%, 0) scale(1);
+      }
+      50% {
+        opacity: 0.38;
+        transform: translate3d(2%, 1%, 0) scale(1.04);
+      }
+    }
+
+    @keyframes dustFloat {
+      0% {
+        transform: translate3d(0, 12px, 0) scale(0.85);
+        opacity: 0;
+      }
+      35% {
+        opacity: 0.75;
+      }
+      70% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translate3d(24px, -28px, 0) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .story-stage {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .story-frame {
+      position: relative;
+      border-radius: 28px;
+      padding: clamp(0.65rem, 1.5vw, 1rem);
+      background: rgba(14, 17, 29, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      box-shadow:
+        0 32px 80px -18px rgba(0, 0, 0, 0.86),
+        0 0 46px -10px rgba(255, 190, 92, 0.22);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s ease;
+    }
+
+    .story-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--border-angle),
+        rgba(255, 230, 0, 0.7),
+        rgba(255, 107, 26, 0.65),
+        rgba(24, 255, 255, 0.6),
+        rgba(0, 255, 163, 0.65),
+        rgba(255, 230, 0, 0.7)
+      );
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 4;
+      animation: rotateBorder 9s linear infinite;
+    }
+
+    .story-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #171311;
+      cursor: zoom-in;
+    }
+
+    .story-artwork {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.01);
+      transition: transform 0.85s var(--ease-out-expo), filter 0.6s ease;
+    }
+
+    .story-frame:hover .story-artwork {
+      transform: scale(1.035);
+    }
+
+    /* Warm sunlight beam & floating courtyard motes overlay */
+    .story-sunbeam {
+      position: absolute;
+      inset: -10%;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 60% 55% at 22% 28%,
+        rgba(255, 224, 150, 0.34),
+        rgba(255, 178, 92, 0.08) 48%,
+        transparent 75%
+      );
+      mix-blend-mode: screen;
+      animation: sunbeamSway 8s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .story-motes {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .story-mote {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 238, 186, 0.85);
+      box-shadow: 0 0 10px rgba(255, 214, 122, 0.9);
+      animation: dustFloat 6.5s ease-in-out infinite;
+    }
+
+    .story-mote:nth-child(1) { top: 34%; left: 22%; animation-delay: 0s; }
+    .story-mote:nth-child(2) { top: 46%; left: 31%; animation-delay: 1.4s; width: 4px; height: 4px; }
+    .story-mote:nth-child(3) { top: 28%; left: 42%; animation-delay: 2.7s; }
+    .story-mote:nth-child(4) { top: 52%; left: 19%; animation-delay: 3.9s; width: 3px; height: 3px; }
+    .story-mote:nth-child(5) { top: 38%; left: 56%; animation-delay: 1.9s; width: 4px; height: 4px; }
+
+    .story-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(5, 6, 11, 0.08) 0%,
+        transparent 35%,
+        transparent 68%,
+        rgba(5, 6, 11, 0.68) 100%
+      );
+      z-index: 3;
+    }
+
+    .story-caption-bar {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 0.65rem 0.45rem;
+    }
+
+    .story-caption-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .story-caption-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--neon-amber);
+      text-shadow: 0 0 12px rgba(255, 230, 0, 0.45);
+    }
+
+    .story-caption-title {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .story-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .story-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        transform 0.35s var(--ease-spring),
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .story-action-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(24, 255, 255, 0.14);
+      border-color: rgba(24, 255, 255, 0.45);
+      box-shadow: 0 0 20px rgba(24, 255, 255, 0.22);
+    }
+
+    /* Fullscreen Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 3vw, 2.5rem);
+      background: rgba(4, 5, 10, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .lightbox-modal.is-open {
+      display: flex;
+      animation: pageReveal 0.35s var(--ease-out-expo) both;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 1360px;
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9);
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      height: auto;
+      max-height: 84vh;
+      object-fit: contain;
+      display: block;
+      background: #0b0d14;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      z-index: 5;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(10, 12, 20, 0.85);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(255, 46, 147, 0.3);
+      border-color: var(--neon-magenta);
+    }
+
+    /* ========================================================================
+       10B. MAIN STORY SCRIPT & CHARACTER HIGHLIGHTING
+       ======================================================================== */
+    .story-script {
+      margin-top: clamp(2rem, 4vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.75rem, 3.5vw, 2.5rem);
+    }
+
+    .scene-block {
+      position: relative;
+      border-radius: 24px;
+      padding: clamp(1.35rem, 3vw, 2.25rem);
+      background: rgba(14, 17, 29, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.78);
+    }
+
+    .scene-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .scene-pill {
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      background: rgba(24, 255, 255, 0.1);
+      border: 1px solid rgba(24, 255, 255, 0.28);
+    }
+
+    .scene-title {
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .script-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .script-line {
+      --speaker-accent: #18ffff;
+      --speaker-rgb: 24, 255, 255;
+
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.028);
+      border-left: 3px solid var(--speaker-accent);
+      transition: transform 0.3s var(--ease-out-expo), background-color 0.3s ease;
+    }
+
+    .script-line:hover {
+      transform: translateX(4px);
+      background: rgba(var(--speaker-rgb), 0.065);
+    }
+
+    .script-speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      align-self: flex-start;
+      padding: 0.22rem 0.72rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--speaker-accent);
+      background: rgba(var(--speaker-rgb), 0.12);
+      border: 1px solid rgba(var(--speaker-rgb), 0.35);
+      text-shadow: 0 0 10px rgba(var(--speaker-rgb), 0.55);
+    }
+
+    /* Speaker color mappings matching the Characters page */
+    .script-line--narrator1 {
+      --speaker-accent: #18ffff;
+      --speaker-rgb: 24, 255, 255;
+    }
+
+    .script-line--narrator1 .script-speaker {
+      background: linear-gradient(
+        90deg,
+        rgba(255, 59, 107, 0.18),
+        rgba(255, 230, 0, 0.18),
+        rgba(0, 255, 157, 0.18),
+        rgba(24, 255, 255, 0.18),
+        rgba(192, 76, 255, 0.18)
+      );
+      border-color: rgba(24, 255, 255, 0.5);
+    }
+
+    .script-line--narrator2 {
+      --speaker-accent: #c04cff;
+      --speaker-rgb: 192, 76, 255;
+    }
+
+    .script-line--narrator3 {
+      --speaker-accent: #38bdf8;
+      --speaker-rgb: 56, 189, 248;
+    }
+
+    .script-line--author {
+      --speaker-accent: #ff2e93;
+      --speaker-rgb: 255, 46, 147;
+    }
+
+    .script-line--grandmother {
+      --speaker-accent: #ffe600;
+      --speaker-rgb: 255, 230, 0;
+    }
+
+    .script-line--cuckoo {
+      --speaker-accent: #00ffa3;
+      --speaker-rgb: 0, 255, 163;
+    }
+
+    .script-line--sister {
+      --speaker-accent: #ff6b1a;
+      --speaker-rgb: 255, 107, 26;
+    }
+
+    .script-line--headmaster {
+      --speaker-accent: #b8ff2c;
+      --speaker-rgb: 184, 255, 44;
+    }
+
+    .script-text {
+      font-size: clamp(0.96rem, 1.45vw, 1.05rem);
+      line-height: 1.65;
+      color: var(--text-primary);
+    }
+
+    .stage-direction {
+      padding: 0.85rem 1.15rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed rgba(255, 255, 255, 0.14);
+      font-style: italic;
+      font-size: clamp(0.92rem, 1.35vw, 1rem);
+      color: var(--text-secondary);
+    }
+
+    .stage-cue {
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+
+    /* Inline character mention highlights inside dialogue and stage directions */
+    .char-hl {
+      font-weight: 700;
+      padding: 0.05rem 0.38rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .char-hl--author {
+      color: #ff2e93;
+      background: rgba(255, 46, 147, 0.13);
+      text-shadow: 0 0 8px rgba(255, 46, 147, 0.45);
+    }
+
+    .char-hl--grandmother {
+      color: #ffe600;
+      background: rgba(255, 230, 0, 0.13);
+      text-shadow: 0 0 8px rgba(255, 230, 0, 0.45);
+    }
+
+    .char-hl--cuckoo {
+      color: #00ffa3;
+      background: rgba(0, 255, 163, 0.13);
+      text-shadow: 0 0 8px rgba(0, 255, 163, 0.45);
+    }
+
+    .char-hl--sister {
+      color: #ff6b1a;
+      background: rgba(255, 107, 26, 0.13);
+      text-shadow: 0 0 8px rgba(255, 107, 26, 0.45);
+    }
+
+    .char-hl--headmaster {
+      color: #b8ff2c;
+      background: rgba(184, 255, 44, 0.13);
+      text-shadow: 0 0 8px rgba(184, 255, 44, 0.45);
+    }
+
+    .char-hl--crow {
+      color: #18ffff;
+      background: rgba(24, 255, 255, 0.13);
+      text-shadow: 0 0 8px rgba(24, 255, 255, 0.45);
+    }
+
+    /* ========================================================================
+       11. REDUCED MOTION ACCESSIBILITY
        ======================================================================== */
     @media (prefers-reduced-motion: reduce) {
       *,
@@ -1197,6 +1287,534 @@
         color: #18ffff;
       }
     }
+
+    /* =====================================================================
+       SEMINAR GROUP A — POLISHED PRESENTATION + SELF-CONTAINED SCENE SLIDES
+       ===================================================================== */
+    :root {
+      --bg-void: #070914;
+      --bg-surface: rgba(18, 23, 42, .72);
+      --text-secondary: #b3bdd7;
+      --radius-card: 24px;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(73, 91, 173, .22), transparent 55%),
+        linear-gradient(145deg, #070914 0%, #0b1020 55%, #090b16 100%);
+    }
+
+    .page-shell { max-width: 1440px; padding-top: clamp(2.4rem, 5vw, 4.5rem); }
+    .hero { max-width: 920px; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
+    .hero-title {
+      font-size: clamp(2.7rem, 7vw, 5.3rem);
+      letter-spacing: -.055em;
+      background-image: linear-gradient(110deg, #fff 10%, #dce7ff 48%, #70f4ff 90%);
+      filter: drop-shadow(0 12px 34px rgba(24, 220, 255, .17));
+    }
+    .hero-subtitle { color: #b5bfd8; line-height: 1.75; }
+    .page-nav { border-color: rgba(157, 183, 255, .2); background: rgba(8, 12, 27, .88); }
+    .page-nav__btn { padding: .72rem 1.45rem; }
+    .character-card {
+      background: linear-gradient(145deg, rgba(24, 31, 55, .82), rgba(12, 16, 31, .78));
+      border-color: rgba(171, 192, 255, .14);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, .24);
+    }
+    .character-card:hover { box-shadow: 0 26px 65px rgba(0, 0, 0, .42), 0 0 32px -8px rgba(var(--card-accent-rgb), .25); }
+    .story-frame, .scene-block {
+      background: linear-gradient(145deg, rgba(21, 27, 48, .92), rgba(10, 14, 28, .88));
+      border-color: rgba(173, 194, 255, .16);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .38);
+    }
+    .story-script { gap: 1.5rem; }
+    .scene-block { padding: clamp(1.15rem, 2.5vw, 2rem); }
+    .scene-header { margin-bottom: 1.1rem; }
+
+    /* Layered slides crossfade and glide smoothly instead of abruptly appearing. */
+    .story-section { max-width: 1120px; margin: 0 auto; }
+    .story-script {
+      display: grid;
+      align-items: start;
+      isolation: isolate;
+    }
+    .scene-slide {
+      grid-area: 1 / 1;
+      width: 100%;
+      min-width: 0;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(34px, 8px, 0) scale(.985);
+      filter: blur(5px);
+      transition:
+        opacity .58s cubic-bezier(.22,.75,.25,1),
+        transform .72s cubic-bezier(.16,1,.3,1),
+        filter .58s ease,
+        visibility 0s linear .72s;
+      will-change: opacity, transform, filter;
+    }
+    .scene-slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0);
+      transition-delay: 0s;
+      z-index: 1;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scene-slide { transition: none; transform: none; filter: none; }
+    }
+    .scene-image-panel {
+      position: relative;
+      min-height: 210px;
+      height: clamp(210px, 31vw, 360px);
+      margin: .25rem 0 1.5rem;
+      overflow: hidden;
+      border: 1px dashed rgba(126, 205, 255, .42);
+      border-radius: 19px;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(38, 190, 220, .13), transparent 48%),
+        linear-gradient(135deg, rgba(25, 38, 67, .8), rgba(10, 16, 31, .95));
+    }
+    .scene-image-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      color: #aab8d4;
+      text-align: center;
+      font-size: .9rem;
+    }
+    .scene-image-placeholder strong { color: #f2f6ff; font-size: 1.05rem; }
+    .scene-image-icon { font-size: 2.2rem; color: #6ceaff; line-height: 1; }
+    .scene-image-upload {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: .4rem;
+      padding: .62rem 1.05rem;
+      border: 1px solid rgba(99, 225, 255, .4);
+      border-radius: 999px;
+      color: #eafaff;
+      background: rgba(34, 191, 220, .14);
+      cursor: pointer;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+    .scene-image-upload:hover { background: rgba(34, 191, 220, .25); transform: translateY(-2px); }
+    .scene-image-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+    .scene-image-preview {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+    .scene-image-panel.has-image .scene-image-placeholder { display: none; }
+    .scene-slide-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 1.15rem 0 0;
+      padding: .9rem 1rem;
+      border: 1px solid rgba(153, 180, 255, .16);
+      border-radius: 18px;
+      background: rgba(10, 15, 31, .78);
+      backdrop-filter: blur(16px);
+    }
+    .slide-control {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 999px;
+      padding: .72rem 1.05rem;
+      color: #edf6ff;
+      background: rgba(255,255,255,.055);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .slide-control:hover:not(:disabled) {
+      border-color: rgba(93, 229, 255, .55);
+      background: rgba(46, 197, 226, .16);
+      transform: translateY(-2px);
+    }
+    .slide-control:disabled { opacity: .35; cursor: not-allowed; }
+    .scene-slide-status { display: flex; align-items: center; gap: .45rem; color: #f4f8ff; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .scene-status-divider { color: #66728e; }
+    .scene-slide-dots { display: flex; align-items: center; gap: .5rem; }
+    .scene-dot {
+      width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%;
+      background: #59647f; cursor: pointer; transition: .25s ease;
+    }
+    .scene-dot.is-active { width: 27px; border-radius: 99px; background: linear-gradient(90deg, #5ee7f5, #a58bff); box-shadow: 0 0 14px rgba(94,231,245,.45); }
+    button:focus-visible {
+      outline: 2px solid #76efff; outline-offset: 4px;
+    }
+
+    .characters-continue-wrap {
+      display: flex;
+      justify-content: center;
+      padding: clamp(2rem, 5vw, 3.5rem) 0 .5rem;
+    }
+    .characters-continue-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .85rem;
+      padding: .95rem 1.55rem;
+      border: 1px solid rgba(108, 234, 255, .55);
+      border-radius: 999px;
+      color: #06101b;
+      background: linear-gradient(110deg, #75f2ff, #b8a5ff 55%, #ffb8dd);
+      box-shadow: 0 12px 36px rgba(69, 208, 255, .2), inset 0 1px rgba(255,255,255,.75);
+      font: inherit;
+      font-weight: 850;
+      letter-spacing: .01em;
+      cursor: pointer;
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease, filter .3s ease;
+    }
+    .characters-continue-btn:hover {
+      transform: translateY(-4px) scale(1.025);
+      filter: saturate(1.12);
+      box-shadow: 0 18px 48px rgba(69, 208, 255, .32), 0 0 24px rgba(184,165,255,.2);
+    }
+    .characters-continue-btn span { font-size: 1.25em; transition: transform .25s ease; }
+    .characters-continue-btn:hover span { transform: translateX(4px); }
+
+    @media (max-width: 600px) {
+      .scene-slide-controls { flex-wrap: wrap; justify-content: center; }
+      .scene-slide-status { order: -1; width: 100%; justify-content: center; }
+      .slide-control { padding: .65rem .85rem; }
+      .scene-slide-dots { margin: 0 .25rem; }
+      .scene-image-panel { height: 230px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scene-slide { animation: none; }
+    }
+
+
+    /* Final visual refinement: cleaner hierarchy, richer surfaces, and crisp controls. */
+    .page-shell { max-width: 1360px; }
+    .hero { margin-bottom: clamp(2.4rem, 5vw, 4rem); }
+    .hero h1, .hero-title {
+      letter-spacing: -.045em;
+      text-wrap: balance;
+      text-shadow: 0 8px 34px rgba(117, 101, 255, .18);
+    }
+    .page-nav {
+      padding: .45rem;
+      border: 1px solid rgba(178, 198, 255, .16);
+      border-radius: 999px;
+      background: rgba(9, 13, 28, .72);
+      box-shadow: 0 14px 45px rgba(0, 0, 0, .22), inset 0 1px rgba(255,255,255,.06);
+      backdrop-filter: blur(22px);
+    }
+    .page-nav__btn { transition: color .25s ease, background .3s ease, box-shadow .3s ease, transform .3s ease; }
+    .page-nav__btn:hover { transform: translateY(-1px); }
+    .page-view { animation: pageReveal .65s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes pageReveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .character-card, .scene-block {
+      border: 1px solid rgba(171, 194, 255, .16);
+      box-shadow: 0 22px 65px rgba(0, 0, 0, .24), inset 0 1px rgba(255,255,255,.055);
+      backdrop-filter: blur(18px);
+    }
+    .character-card { transition: transform .38s cubic-bezier(.16,1,.3,1), border-color .3s ease, box-shadow .35s ease; }
+    .character-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(111, 230, 255, .38);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, .34), 0 0 28px rgba(91, 211, 255, .08);
+    }
+    .story-section { max-width: 1160px; }
+    .scene-slide {
+      border-color: rgba(157, 190, 255, .2);
+      background: linear-gradient(145deg, rgba(19, 26, 48, .94), rgba(8, 12, 25, .97));
+      box-shadow: 0 30px 90px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.07);
+      border-radius: 26px;
+    }
+    .scene-slide.is-active { box-shadow: 0 34px 95px rgba(0,0,0,.38), 0 0 38px rgba(103, 220, 255, .07), inset 0 1px rgba(255,255,255,.08); }
+    .scene-header { padding-bottom: .9rem; border-bottom: 1px solid rgba(169,190,255,.13); }
+    .scene-image-panel {
+      border: 1px solid rgba(118, 222, 255, .24);
+      border-radius: 22px;
+      box-shadow: inset 0 1px rgba(255,255,255,.06), 0 18px 42px rgba(0,0,0,.2);
+    }
+    .scene-slide-controls {
+      position: sticky;
+      bottom: 1rem;
+      z-index: 5;
+      border-color: rgba(156, 190, 255, .22);
+      box-shadow: 0 16px 42px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.06);
+    }
+    .slide-control { min-height: 44px; }
+    .slide-control:active, .characters-continue-btn:active { transform: scale(.97); }
+    .scene-dot:focus-visible { outline: 2px solid #76efff; outline-offset: 5px; }
+    @media (max-width: 600px) {
+      .page-nav { width: fit-content; max-width: 100%; }
+      .scene-slide { border-radius: 20px; }
+      .scene-slide-controls { bottom: .5rem; border-radius: 16px; }
+    }
+    /* Floating motion: gentle, staggered movement for a lively layered feel */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -9px, 0); }
+    }
+    @keyframes slowFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(0, -13px, 0) rotate(1deg); }
+    }
+    .hero-badge, .cast-count-pill {
+      animation: gentleFloat 5.8s ease-in-out infinite;
+      will-change: transform;
+    }
+    .cast-count-pill { animation-delay: -2.8s; }
+    .character-card {
+      animation: gentleFloat 6.8s ease-in-out infinite;
+      animation-delay: calc(var(--float-delay, 0) * -1s);
+    }
+    .character-card:nth-child(2n) { --float-delay: 1.3; }
+    .character-card:nth-child(3n) { --float-delay: 2.5; }
+    .character-card:hover { animation-play-state: paused; }
+    .scene-image-panel {
+      animation: slowFloat 7.5s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .ambient-orb { will-change: transform; }
+    .scene-slide.is-active { animation: slideFloatIn .65s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes slideFloatIn {
+      from { opacity: 0; transform: translate3d(0, 18px, 0) scale(.99); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .page-view { animation: none; }
+      .character-card, .slide-control, .characters-continue-btn,
+      .hero-badge, .cast-count-pill, .scene-image-panel, .scene-slide.is-active {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+
+
+    /* ================================================================
+       RESTORED CHARACTER NAME VISIBILITY + CINEMATIC ANIMATED BACKDROP
+       ================================================================ */
+    .character-card .card-content,
+    .character-card .card-footer-line { position: relative; z-index: 4; }
+    .character-card .character-name {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: relative;
+      z-index: 5;
+      color: #f8fbff !important;
+      -webkit-text-fill-color: #f8fbff;
+      font-weight: 850;
+      letter-spacing: -.035em;
+      text-shadow: 0 2px 14px rgba(120, 190, 255, .24), 0 0 1px #fff;
+      overflow-wrap: anywhere;
+    }
+    .character-card .character-name::after {
+      content: '';
+      display: block;
+      width: 46px;
+      height: 3px;
+      margin-top: .62rem;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--card-accent), transparent);
+      box-shadow: 0 0 13px rgba(var(--card-accent-rgb), .45);
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(74, 46, 150, .38), transparent 34%),
+        radial-gradient(ellipse at 88% 22%, rgba(0, 151, 190, .25), transparent 33%),
+        radial-gradient(ellipse at 52% 92%, rgba(150, 45, 115, .2), transparent 38%),
+        linear-gradient(145deg, #070817 0%, #0a1024 48%, #080817 100%);
+      background-attachment: fixed;
+    }
+    .ambient-layer { z-index: 0; isolation: isolate; }
+    .ambient-layer::before,
+    .ambient-layer::after {
+      content: '';
+      position: absolute;
+      inset: -20%;
+      pointer-events: none;
+    }
+    /* Slow-moving aurora ribbons */
+    .ambient-layer::before {
+      z-index: 0;
+      opacity: .62;
+      filter: blur(42px) saturate(135%);
+      background:
+        radial-gradient(ellipse 34% 17% at 16% 36%, rgba(112, 75, 255, .28), transparent 72%),
+        radial-gradient(ellipse 35% 19% at 76% 34%, rgba(0, 220, 225, .22), transparent 72%),
+        radial-gradient(ellipse 38% 18% at 50% 78%, rgba(255, 65, 159, .17), transparent 72%);
+      animation: auroraDrift 24s ease-in-out infinite alternate;
+    }
+    /* Twinkling star field made entirely in CSS */
+    .ambient-layer::after {
+      z-index: 1;
+      opacity: .42;
+      background-image:
+        radial-gradient(2px 2px at 8% 18%, rgba(255,255,255,.9) 50%, transparent 70%),
+        radial-gradient(1.5px 1.5px at 22% 72%, rgba(127,238,255,.95) 50%, transparent 70%),
+        radial-gradient(2px 2px at 38% 32%, rgba(255,255,255,.8) 50%, transparent 70%),
+        radial-gradient(1.5px 1.5px at 57% 14%, rgba(255,190,230,.9) 50%, transparent 70%),
+        radial-gradient(2px 2px at 72% 67%, rgba(255,255,255,.85) 50%, transparent 70%),
+        radial-gradient(1.5px 1.5px at 91% 38%, rgba(129,221,255,.9) 50%, transparent 70%),
+        radial-gradient(1px 1px at 14% 88%, rgba(255,255,255,.8) 50%, transparent 70%),
+        radial-gradient(1px 1px at 83% 90%, rgba(255,255,255,.8) 50%, transparent 70%);
+      background-size: 420px 360px;
+      animation: starDrift 48s linear infinite, starTwinkle 5s ease-in-out infinite alternate;
+    }
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-2%, -1%, 0) rotate(-3deg) scale(1); }
+      50% { transform: translate3d(2%, 2%, 0) rotate(2deg) scale(1.08); }
+      100% { transform: translate3d(-1%, 3%, 0) rotate(5deg) scale(1.03); }
+    }
+    @keyframes starDrift {
+      from { background-position: 0 0; }
+      to { background-position: 420px 360px; }
+    }
+    @keyframes starTwinkle {
+      from { opacity: .22; }
+      to { opacity: .58; }
+    }
+    /* A soft animated color wash behind the content */
+    .page-shell::before {
+      content: '';
+      position: fixed;
+      inset: auto -20vw -42vh;
+      height: 72vh;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(72, 109, 255, .13), transparent 68%);
+      filter: blur(35px);
+      animation: lowerGlow 13s ease-in-out infinite alternate;
+    }
+    @keyframes lowerGlow {
+      from { transform: translate3d(-5vw, 0, 0) scale(.9); opacity: .45; }
+      to { transform: translate3d(5vw, -5vh, 0) scale(1.16); opacity: .9; }
+    }
+    .ambient-orb { opacity: .48; filter: blur(105px); }
+    .character-card { background: linear-gradient(145deg, rgba(25, 33, 59, .88), rgba(11, 17, 36, .84)); }
+    .character-card .character-name { min-height: 1.25em; }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-layer::before, .ambient-layer::after, .page-shell::before { animation: none !important; }
+    }
+
+    /* =====================================
+   CHARACTER VISIBILITY FIX
+===================================== */
+
+.characters-grid {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    gap: 24px;
+    padding: 30px 10px 50px;
+}
+
+/* Make all character cards visible */
+.character-card {
+    opacity: 1 !important;
+    visibility: visible !important;
+    position: relative;
+
+    animation: gentleFloat 6s ease-in-out infinite !important;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+/* Restore character names */
+.character-card h2,
+.character-card h3,
+.character-card .character-name {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    color: #ffffff !important;
+    font-weight: 800 !important;
+    position: relative;
+    z-index: 10;
+}
+
+/* Restore card text */
+.character-card p,
+.character-card .card-content {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Floating animation */
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Stagger the floating movement */
+.character-card:nth-child(2) {
+    animation-delay: -1s !important;
+}
+
+.character-card:nth-child(3) {
+    animation-delay: -2s !important;
+}
+
+.character-card:nth-child(4) {
+    animation-delay: -3s !important;
+}
+
+.character-card:nth-child(5) {
+    animation-delay: -1.5s !important;
+}
+
+.character-card:nth-child(6) {
+    animation-delay: -2.5s !important;
+}
+
+.character-card:nth-child(7) {
+    animation-delay: -3.5s !important;
+}
+
+.character-card:nth-child(8) {
+    animation-delay: -4s !important;
+}
+
+/* Hover effect */
+.character-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow:
+        0 15px 45px rgba(0, 225, 255, 0.25),
+        0 0 25px rgba(150, 80, 255, 0.2);
+    z-index: 20;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .character-card {
+        animation: none !important;
+    }
+}
   </style>
 </head>
 <body>
@@ -1213,46 +1831,48 @@
     <div class="ambient-grid"></div>
   </div>
 
-  <!-- Top Navigation Switcher Between Page 1 (Characters) and Page 2 (Courtyard Scene) -->
-  <nav class="page-switcher-wrap" aria-label="Page Navigation">
-    <button
-      type="button"
-      class="page-tab"
-      id="tabPage1"
-      role="tab"
-      aria-selected="true"
-      aria-controls="viewPage1"
-      data-target="viewPage1"
-    >
-      <span class="page-tab__num">1</span>
-      <span>Characters</span>
-    </button>
-    <button
-      type="button"
-      class="page-tab"
-      id="tabPage2"
-      role="tab"
-      aria-selected="false"
-      aria-controls="viewPage2"
-      data-target="viewPage2"
-    >
-      <span class="page-tab__num">2</span>
-      <span>Courtyard Scene</span>
-    </button>
-  </nav>
-
   <main class="page-shell">
-    <!-- ====================================================================
-         PAGE 1: CHARACTERS INTRODUCTION (INTACT)
-         ==================================================================== -->
-    <div class="page-view is-active" id="viewPage1" role="tabpanel" aria-labelledby="tabPage1">
+    <!-- Top Page Switcher Navigation -->
+    <div class="page-nav-wrap">
+      <nav class="page-nav" role="tablist" aria-label="Story Pages">
+        <button
+          type="button"
+          class="page-nav__btn"
+          id="tabCharacters"
+          role="tab"
+          aria-selected="true"
+          aria-controls="pageCharacters"
+          data-target="pageCharacters"
+        >
+          <span class="page-nav__step">01</span>
+          <span>Characters</span>
+        </button>
+        <button
+          type="button"
+          class="page-nav__btn"
+          id="tabMainStory"
+          role="tab"
+          aria-selected="false"
+          aria-controls="pageMainStory"
+          data-target="pageMainStory"
+        >
+          <span class="page-nav__step">02</span>
+          <span>Main Story</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 1: CHARACTERS
+         ====================================================================== -->
+    <div id="pageCharacters" class="page-view is-active" role="tabpanel" aria-labelledby="tabCharacters">
       <!-- Clean Header / Hero Section -->
       <header class="hero">
         <div class="hero-badge">
           <span class="hero-badge__dot"></span>
           <span>Official Cast &amp; Roles Introduction</span>
         </div>
-        <h1 class="hero-title">Characters</h1>
+        <h1 class="hero-title">Seminar Group - A</h1>
         <p class="hero-subtitle">
           Meet the ensemble bringing vision, narrative voice, direction, and distinct character energy to the story.
         </p>
@@ -1269,21 +1889,23 @@
         <article class="character-card character-card--ojas">
           <div class="card-content">
             <div class="card-top-row">
-              <span class="character-index">01 / LEAD</span>
+              <span class="character-index">01 &bull; Lead</span>
               <div class="character-sigil" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                 </svg>
               </div>
             </div>
-            <h2 class="character-name">Ojas Garg</h2>
+            <div>
+              <h2 class="character-name">Ojas Garg</h2>
+            </div>
             <div>
               <span class="character-role-label">Role</span>
               <p class="role-rainbow">Group Leader / Web designer / Narrator</p>
             </div>
           </div>
           <div class="card-footer-line">
-            <span>Spectrum Lead</span>
+            <span>Prismatic Spectrum</span>
             <div class="card-energy-bar" aria-hidden="true">
               <div class="card-energy-bar__fill"></div>
             </div>
@@ -1294,14 +1916,18 @@
         <article class="character-card character-card--aditya">
           <div class="card-content">
             <div class="card-top-row">
-              <span class="character-index">02 / COMMAND</span>
+              <span class="character-index">02 &bull; Cast</span>
               <div class="character-sigil" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                  <path d="M2 17l10 5 10-5" />
+                  <path d="M2 12l10 5 10-5" />
                 </svg>
               </div>
             </div>
-            <h2 class="character-name">Aditya Mukanavar</h2>
+            <div>
+              <h2 class="character-name">Aditya Mukanavar</h2>
+            </div>
             <div>
               <span class="character-role-label">Role</span>
               <p class="role-fluorescent">Vice Leader / Head Master</p>
@@ -1319,17 +1945,20 @@
         <article class="character-card character-card--sunny">
           <div class="card-content">
             <div class="card-top-row">
-              <span class="character-index">03 / CAST</span>
+              <span class="character-index">03 &bull; Cast</span>
               <div class="character-sigil" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
+                  <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
+                  <line x1="16" y1="8" x2="2" y2="22" />
                 </svg>
               </div>
             </div>
-            <h2 class="character-name">Sunny Singh</h2>
+            <div>
+              <h2 class="character-name">Sunny Singh</h2>
+            </div>
             <div>
               <span class="character-role-label">Role</span>
-              <p class="role-fluorescent">Crow</p>
+              <p class="role-fluorescent">Narrator</p>
             </div>
           </div>
           <div class="card-footer-line">
@@ -1344,7 +1973,7 @@
         <article class="character-card character-card--sreeraksha">
           <div class="card-content">
             <div class="card-top-row">
-              <span class="character-index">04 / SCRIPT</span>
+              <span class="character-index">04 &bull; Cast</span>
               <div class="character-sigil" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M12 19l7-7 3 3-7 7-3-3z" />
@@ -1352,7 +1981,9 @@
                 </svg>
               </div>
             </div>
-            <h2 class="character-name">SreeRaksha</h2>
+            <div>
+              <h2 class="character-name">SreeRaksha</h2>
+            </div>
             <div>
               <span class="character-role-label">Role</span>
               <p class="role-fluorescent">Author</p>
@@ -1370,7 +2001,7 @@
         <article class="character-card character-card--khushi">
           <div class="card-content">
             <div class="card-top-row">
-              <span class="character-index">05 / VOICE</span>
+              <span class="character-index">05 &bull; Cast</span>
               <div class="character-sigil" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
@@ -1378,7 +2009,9 @@
                 </svg>
               </div>
             </div>
-            <h2 class="character-name">Khushi</h2>
+            <div>
+              <h2 class="character-name">Khushi</h2>
+            </div>
             <div>
               <span class="character-role-label">Role</span>
               <p class="role-fluorescent">Narrator</p>
@@ -1396,7 +2029,7 @@
         <article class="character-card character-card--sannidhi">
           <div class="card-content">
             <div class="card-top-row">
-              <span class="character-index">06 / CAST</span>
+              <span class="character-index">06 &bull; Cast</span>
               <div class="character-sigil" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M9 18V5l12-2v13" />
@@ -1405,7 +2038,9 @@
                 </svg>
               </div>
             </div>
-            <h2 class="character-name">Sannidhi</h2>
+            <div>
+              <h2 class="character-name">Sannidhi</h2>
+            </div>
             <div>
               <span class="character-role-label">Role</span>
               <p class="role-fluorescent">Cuckoo Bird</p>
@@ -1423,22 +2058,25 @@
         <article class="character-card character-card--arya">
           <div class="card-content">
             <div class="card-top-row">
-              <span class="character-index">07 / CAST</span>
+              <span class="character-index">07 &bull; Cast</span>
               <div class="character-sigil" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                  <circle cx="12" cy="12" r="5" />
+                  <line x1="12" y1="1" x2="12" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="23" />
                 </svg>
               </div>
             </div>
-            <h2 class="character-name">Arya</h2>
+            <div>
+              <h2 class="character-name">Arya</h2>
+            </div>
             <div>
               <span class="character-role-label">Role</span>
               <p class="role-fluorescent">GrandMother</p>
             </div>
           </div>
           <div class="card-footer-line">
-            <span>Fluorescent Amber</span>
+            <span>Fluorescent Yellow</span>
             <div class="card-energy-bar" aria-hidden="true">
               <div class="card-energy-bar__fill"></div>
             </div>
@@ -1449,14 +2087,16 @@
         <article class="character-card character-card--samrudhi">
           <div class="card-content">
             <div class="card-top-row">
-              <span class="character-index">08 / CAST</span>
+              <span class="character-index">08 &bull; Cast</span>
               <div class="character-sigil" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                 </svg>
               </div>
             </div>
-            <h2 class="character-name">Samrudhi</h2>
+            <div>
+              <h2 class="character-name">Samrudhi</h2>
+            </div>
             <div>
               <span class="character-role-label">Role</span>
               <p class="role-fluorescent">Sister</p>
@@ -1470,121 +2110,469 @@
           </div>
         </article>
       </section>
+
+      <div class="characters-continue-wrap">
+        <button type="button" class="characters-continue-btn" id="goToMainStoryBtn">
+          Enter the Main Story <span aria-hidden="true">→</span>
+        </button>
+      </div>
     </div>
 
-    <!-- ====================================================================
-         PAGE 2: COURTYARD VERANDA SCENE ARTWORK
-         ==================================================================== -->
-    <div class="page-view" id="viewPage2" role="tabpanel" aria-labelledby="tabPage2">
-      <header class="scene-hero">
+    <!-- ======================================================================
+         PAGE 2: MAIN STORY
+         ====================================================================== -->
+    <div id="pageMainStory" class="page-view" role="tabpanel" aria-labelledby="tabMainStory" hidden>
+      <header class="hero">
         <div class="hero-badge">
-          <span class="hero-badge__dot" style="background: #ffd180; box-shadow: 0 0 10px #ffd180;"></span>
-          <span>Featured Scene Artwork &bull; Page 02</span>
+          <span class="hero-badge__dot"></span>
+          <span>Illustrated Scene &bull; Chapter Visual</span>
         </div>
-        <h2 class="scene-title">Sunlit Veranda &amp; Courtyard</h2>
-        <p class="scene-subtitle">
-          A warm sunlit veranda with a wooden pillar, terracotta floor, brass pot, broom, potted plant, woven charpai cot with a patterned quilt, a cuckoo bird perched beside it, and crows calling near pink bougainvillea and tropical foliage.
+        <h1 class="hero-title">Seminar Group - A</h1>
+        <p class="hero-subtitle">
+          Inside the sunlit veranda where the Cuckoo Bird rests on the woven cot while the Crows gather along the blooming courtyard wall.
         </p>
       </header>
 
-      <section aria-label="Sunlit Veranda Artwork Showcase" class="artwork-showcase">
-        <div class="artwork-frame" id="artworkFrame" role="button" tabindex="0" aria-label="Inspect full-resolution courtyard artwork">
-          <!-- Self-contained embedded artwork image so it loads reliably offline -->
-          <img
-            id="courtyardArtworkImg"
-            class="artwork-img"
-            src="https://placehold.co/1376x768/2b1e16/ffe7b8?text=Sunlit+Veranda+%26+Courtyard+Artwork"
-            alt="Sunlit Indian veranda and courtyard with wooden pillar, terracotta floor, brass pot, broom, potted plant, woven charpai cot with patterned quilt, cuckoo bird perched on the charpai, and crows calling near pink bougainvillea and tropical foliage"
-          />
+      <section class="story-section" aria-label="Main Story scenes">
+        <!-- Script Scenes with Character Highlights -->
+        <div class="story-script">
+          <!-- SCENE 1 -->
+          <article class="scene-block scene-slide" data-slide="1">
+            <div class="scene-header">
+              <span class="scene-pill">Act I</span>
+              <h2 class="scene-title">Scene 1: Chronic Identity Crisis</h2>
+            </div>
+            <div class="scene-image-panel" data-scene-image="1">
+              <img class="scene-image-preview" src="image1.png" alt="Scene 1 illustration">
+            </div>
 
-          <!-- Ambient CSS sunbeam, breeze shimmer, and floating feather layers -->
-          <div class="artwork-sunbeam" aria-hidden="true"></div>
-          <div class="artwork-breeze-veil" aria-hidden="true"></div>
 
-          <svg class="artwork-feather artwork-feather--one" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M20.24 3.76a6 6 0 0 0-8.49 0L5 10.5V19h8.5l6.74-6.75a6 6 0 0 0 0-8.49z" fill="rgba(255, 226, 168, 0.78)" />
-            <line x1="16" y1="8" x2="5" y2="19" stroke="#2c221b" stroke-width="1.4" />
-          </svg>
+            <div class="script-lines">
+              <div class="script-line script-line--narrator1">
+                <span class="script-speaker">Narrator 1 &bull; Ojas Garg</span>
+                <p class="script-text">Welcome to a family with a very strange problem: a chronic identity crisis. None of them seem to think they are actually human!</p>
+              </div>
 
-          <svg class="artwork-feather artwork-feather--two" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M20.24 3.76a6 6 0 0 0-8.49 0L5 10.5V19h8.5l6.74-6.75a6 6 0 0 0 0-8.49z" fill="rgba(184, 255, 224, 0.72)" />
-            <line x1="16" y1="8" x2="5" y2="19" stroke="#1b2622" stroke-width="1.4" />
-          </svg>
+              <div class="script-line script-line--author">
+                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <p class="script-text"><span class="stage-cue">(Stepping forward)</span> It’s true! My identity crisis makes me think of myself as a cat or a dog, depending on my mood.</p>
+              </div>
 
-          <svg class="artwork-feather artwork-feather--three" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M20.24 3.76a6 6 0 0 0-8.49 0L5 10.5V19h8.5l6.74-6.75a6 6 0 0 0 0-8.49z" fill="rgba(255, 185, 218, 0.75)" />
-            <line x1="16" y1="8" x2="5" y2="19" stroke="#2a1922" stroke-width="1.4" />
-          </svg>
+              <div class="script-line script-line--narrator2">
+                <span class="script-speaker">Narrator 2 &bull; Khushi</span>
+                <p class="script-text">This crisis runs in the family. Her <span class="char-hl char-hl--grandmother">grandmother</span> often thought of herself as a bird, especially after a pet <span class="char-hl char-hl--cuckoo">cuckoo</span> named <span class="char-hl char-hl--cuckoo">Mickey</span> entered their lives.</p>
+              </div>
 
-          <div class="artwork-overlay-bar">
-            <span class="artwork-caption-chip">
-              <span>Veranda Charpai &bull; Cuckoo &amp; Calling Crows</span>
-            </span>
-            <button type="button" class="artwork-zoom-btn" id="openLightboxBtn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                <line x1="11" y1="8" x2="11" y2="14" />
-                <line x1="8" y1="11" x2="14" y2="11" />
-              </svg>
-              <span>Inspect Fullscreen</span>
-            </button>
-          </div>
+              <p class="stage-direction">(<span class="char-hl char-hl--cuckoo">Cuckoo</span> enters, limping and holding one arm close like a broken wing. <span class="char-hl char-hl--grandmother">Grandmother</span> rushes to him.)</p>
+
+              <div class="script-line script-line--narrator3">
+                <span class="script-speaker">Narrator 3</span>
+                <p class="script-text">Persecuted by <span class="char-hl char-hl--crow">crows</span>—who were probably angry at having to raise his children—<span class="char-hl char-hl--cuckoo">Mickey</span> had landed on their veranda with a broken wing.</p>
+              </div>
+
+              <div class="script-line script-line--grandmother">
+                <span class="script-speaker">Grandmother &bull; Arya</span>
+                <p class="script-text"><span class="stage-cue">(Gently cradling <span class="char-hl char-hl--cuckoo">Mickey</span>)</span> Oh, you poor thing! Come here, I will nurse you back to health.</p>
+              </div>
+
+              <div class="script-line script-line--author">
+                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <p class="script-text"><span class="char-hl char-hl--grandmother">Grandmother</span> healed him, though he could never fly again. For the rest of his days, she kept him company by feeding him pellets of sattu—powdered chickpea—and chatting with him non-stop in his own language.</p>
+              </div>
+
+              <div class="script-line script-line--grandmother">
+                <span class="script-speaker">Grandmother &bull; Arya</span>
+                <p class="script-text"><span class="stage-cue">(Feeding <span class="char-hl char-hl--cuckoo">Mickey</span>)</span> Eat up, <span class="char-hl char-hl--cuckoo">Mickey</span>! Eat this cuckoo, I bet you will love it.</p>
+              </div>
+
+              <div class="script-line script-line--cuckoo">
+                <span class="script-speaker">Cuckoo &bull; Sannidhi</span>
+                <p class="script-text">Wow, what a tasty meal. <span class="stage-cue">(Nods happily)</span></p>
+              </div>
+
+              <div class="script-line script-line--grandmother">
+                <span class="script-speaker">Grandmother &bull; Arya</span>
+                <p class="script-text">Coo-oo! Coo-oo-oo!</p>
+              </div>
+
+              <div class="script-line script-line--cuckoo">
+                <span class="script-speaker">Cuckoo &bull; Sannidhi</span>
+                <p class="script-text">Coo-oo! Coo-oo-oo-oo! <span class="stage-cue">(Getting louder and more dramatic)</span></p>
+              </div>
+
+              <div class="script-line script-line--author">
+                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <p class="script-text"><span class="stage-cue">(Covering ears)</span> Every spring, their plaintive calls got right on our nerves! There was only one way to end the conversation.</p>
+              </div>
+
+              <p class="stage-direction">(<span class="char-hl char-hl--author">Author</span> marches over and throws a thick blanket over the <span class="char-hl char-hl--cuckoo">Cuckoo</span>.)</p>
+
+              <div class="script-line script-line--cuckoo">
+                <span class="script-speaker">Cuckoo &bull; Sannidhi</span>
+                <p class="script-text">Coo— Why it suddenly became dark, its probably nightime, i should fall asleep <span class="stage-cue">(Stops mid-coo, thinks it is night, and falls asleep)</span></p>
+              </div>
+
+              <div class="script-line script-line--grandmother">
+                <span class="script-speaker">Grandmother &bull; Arya</span>
+                <p class="script-text"><span class="stage-cue">(Huffing indignantly)</span> Humph! Nighttime already? Well! <span class="stage-cue">(Walks away angrily)</span></p>
+              </div>
+
+              <div class="script-line script-line--author">
+                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <p class="script-text">Learning from <span class="char-hl char-hl--grandmother">Grandmother</span>, I began to talk cat and dog early in life. Unfortunately, only puppies and kittens could understand me—the adults usually just rolled their eyes.</p>
+              </div>
+
+              <div class="script-line script-line--narrator1">
+                <span class="script-speaker">Narrator 1 &bull; Ojas Garg</span>
+                <p class="script-text">Still, Her skills came in handy! She once successfully rescued two kittens from behind the water by calling out to them in their mother's voice.</p>
+              </div>
+
+              <div class="script-line script-line--author">
+                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <p class="script-text"><span class="stage-cue">(Laughing)</span> And I still yelp in "dog" whenever my dog mock-bites me, just to savor the look of abject guilt in his eyes!</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- SCENE 2 -->
+          <article class="scene-block scene-slide" data-slide="2">
+            <div class="scene-header">
+              <span class="scene-pill">Act II</span>
+              <h2 class="scene-title">Scene 2: Reptile Loving Sister</h2>
+            </div>
+            <div class="scene-image-panel" data-scene-image="2">
+              <img class="scene-image-preview" src="image2.png" alt="Scene 2 illustration">
+            </div>
+
+
+            <div class="script-lines">
+              <div class="script-line script-line--narrator2">
+                <span class="script-speaker">Narrator 2 &bull; Khushi</span>
+                <p class="script-text">This identification with animals is even more pronounced in the <span class="char-hl char-hl--author">Author's</span> elder <span class="char-hl char-hl--sister">sister</span>. Unlike her, she can think of herself as reptiles, too!</p>
+              </div>
+
+              <div class="script-line script-line--author">
+                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <p class="script-text"><span class="stage-cue">(Shuddering)</span> If a lizard lands on me, I shout in terror. My <span class="char-hl char-hl--sister">sister</span>? She gets dewy-eyed!</p>
+              </div>
+
+              <div class="script-line script-line--narrator3">
+                <span class="script-speaker">Narrator 3</span>
+                <p class="script-text">She teaches at a State government school on the rapidly urbanizing fringes of Kolkata. Because the area still holds onto its rural past, the school is surrounded by monitor lizards, chameleons, hordes of langurs, and many birds.</p>
+              </div>
+
+              <div class="script-line script-line--sister">
+                <span class="script-speaker">Sister &bull; Samrudhi</span>
+                <p class="script-text"><span class="stage-cue">(Sighing sadly)</span> My standing lament these days is about the Bengal monitor lizards—they look just like Komodo dragons! They used to be everywhere around my school. They would walk right into my classroom, find a sunny corner to bask in, and flick out their long tongues.</p>
+              </div>
+
+              <div class="script-line script-line--narrator1">
+                <span class="script-speaker">Narrator 1 &bull; Ojas Garg</span>
+                <p class="script-text">Watching them always made her beam with adoration.</p>
+              </div>
+
+              <div class="script-line script-line--sister">
+                <span class="script-speaker">Sister &bull; Samrudhi</span>
+                <p class="script-text"><span class="stage-cue">(Somberly)</span> But over the last two or three years, they have completely disappeared. They are hunted and eaten.</p>
+              </div>
+
+              <div class="script-line script-line--narrator2">
+                <span class="script-speaker">Narrator 2 &bull; Khushi</span>
+                <p class="script-text">Sadly, monitor lizards are killed for their meat, fat, and skin for traditional medicine. Their reproductive organs are even used as good luck charms—though they certainly spell bad luck for the rare reptile.</p>
+              </div>
+
+              <div class="script-line script-line--sister">
+                <span class="script-speaker">Sister &bull; Samrudhi</span>
+                <p class="script-text">Monitor lizards are large and unwieldy, which makes them hard to protect. Thankfully, the tokay gecko is pocket-sized, making it much easier for me to handle and save!</p>
+              </div>
+
+              <p class="stage-direction">(<span class="char-hl char-hl--sister">Sister</span> sits at a desk, pretending to mark answer papers. She looks down at her lap and gasps with delight.)</p>
+
+              <div class="script-line script-line--sister">
+                <span class="script-speaker">Sister &bull; Samrudhi</span>
+                <p class="script-text">Oh, look! A little tokay gecko in my lap! Let me place you lovingly right here on the table.</p>
+              </div>
+
+              <div class="script-line script-line--narrator3">
+                <span class="script-speaker">Narrator 3</span>
+                <p class="script-text">The moment she set it down, the gecko jumped—whizzing right past the <span class="char-hl char-hl--headmaster">headmaster's</span> head and brushing his shoulders!</p>
+              </div>
+
+              <p class="stage-direction">(<span class="char-hl char-hl--headmaster">Headmaster</span> walks by. <span class="char-hl char-hl--sister">Sister</span> gestures a "whoosh" past his head. <span class="char-hl char-hl--headmaster">Headmaster</span> freezes in shock.)</p>
+
+              <div class="script-line script-line--headmaster">
+                <span class="script-speaker">Headmaster &bull; Aditya Mukanavar</span>
+                <p class="script-text"><span class="stage-cue">(Baffled, looking around)</span> What on earth?! What just hit me?!</p>
+              </div>
+
+              <div class="script-line script-line--author">
+                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <p class="script-text">While all the other teachers shrieked, the <span class="char-hl char-hl--headmaster">headmaster</span> looked completely baffled, having no idea what had just happened.</p>
+              </div>
+
+              <div class="script-line script-line--narrator1">
+                <span class="script-speaker">Narrator 1 &bull; Ojas Garg</span>
+                <p class="script-text">Knowing that the <span class="char-hl char-hl--sister">Sister</span> and the <span class="char-hl char-hl--headmaster">Headmaster</span> already had a tense relationship, one of the teachers shouted out, "Ma'am just threw a gecko at you!"</p>
+              </div>
+
+              <div class="script-line script-line--sister">
+                <span class="script-speaker">Sister &bull; Samrudhi</span>
+                <p class="script-text"><span class="stage-cue">(Panicking and dashing toward the <span class="char-hl char-hl--headmaster">Headmaster</span> with outstretched hands)</span> Wait! Come back, little gecko! Let me catch you!</p>
+              </div>
+
+              <div class="script-line script-line--headmaster">
+                <span class="script-speaker">Headmaster &bull; Aditya Mukanavar</span>
+                <p class="script-text"><span class="stage-cue">(Cowering in absolute terror)</span> Stay away from me! Please!</p>
+              </div>
+
+              <p class="stage-direction">(<span class="char-hl char-hl--headmaster">Headmaster</span> backs away rapidly, looking at the <span class="char-hl char-hl--sister">Sister</span> with newfound fear and respect.)</p>
+
+              <div class="script-line script-line--sister">
+                <span class="script-speaker">Sister &bull; Samrudhi</span>
+                <p class="script-text"><span class="stage-cue">(Smiling triumphantly)</span> From that day onward, the <span class="char-hl char-hl--headmaster">headmaster</span> has treated me with much more respect! To me, that clinches the argument about the tokay gecko’s claim to love and reverence.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- SCENE 3 -->
+          <article class="scene-block scene-slide" data-slide="3">
+            <div class="scene-header">
+              <span class="scene-pill">Act III</span>
+              <h2 class="scene-title">Scene 3: Menagarie of birds in the Aunt's house</h2>
+            </div>
+            <div class="scene-image-panel" data-scene-image="3">
+              <img class="scene-image-preview" src="image3" alt="Scene 3 illustration">
+            </div>
+
+
+            <div class="script-lines">
+              <div class="script-line script-line--narrator2">
+                <span class="script-speaker">Narrator 2 &bull; Khushi</span>
+                <p class="script-text">As wild as the <span class="char-hl char-hl--author">Author</span>, <span class="char-hl char-hl--grandmother">Grandmother</span>, and <span class="char-hl char-hl--sister">Sister</span> are, in this animal-obsessed family, their aunt truly takes the cake!</p>
+              </div>
+
+              <div class="script-line script-line--narrator3">
+                <span class="script-speaker">Narrator 3</span>
+                <p class="script-text">She keeps a whole menagerie of birds that fly freely around her house, scattering droppings everywhere.</p>
+              </div>
+
+              <div class="script-line script-line--author">
+                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <p class="script-text">Once, while talking to a parrot, the disgusted bird actually split her tongue in two!</p>
+              </div>
+
+              <div class="script-line script-line--narrator1">
+                <span class="script-speaker">Narrator 1 &bull; Ojas Garg</span>
+                <p class="script-text">Completely unfazed, she is currently teaching two abandoned baby chicks how to fly—by running up and down the room and flailing her arms!</p>
+              </div>
+
+              <div class="script-line script-line--cuckoo">
+                <span class="script-speaker">Cuckoo &bull; Sannidhi</span>
+                <p class="script-text">Coo-oo! <span class="stage-cue">(Flaps wings wildly)</span></p>
+              </div>
+            </div>
+          </article>
         </div>
-      </section>
-
-      <section aria-label="Courtyard Scene Highlights" class="scene-details-grid">
-        <article class="scene-note-card">
-          <div class="scene-note-card__tag">Foreground &amp; Charpai</div>
-          <h3 class="scene-note-card__title">Woven Cot &amp; Cuckoo Bird</h3>
-          <p class="scene-note-card__desc">
-            A cuckoo perched attentively beside a patterned quilt on the woven charpai over warm terracotta tiles, a brass pot, a broom, and a potted plant.
-          </p>
-        </article>
-        <article class="scene-note-card">
-          <div class="scene-note-card__tag">Courtyard &amp; Canopy</div>
-          <h3 class="scene-note-card__title">Crows &amp; Pink Bougainvillea</h3>
-          <p class="scene-note-card__desc">
-            Crows calling in flight and along the courtyard wall framed by vibrant pink bougainvillea, banana palms, and lush tropical greenery.
-          </p>
-        </article>
-        <article class="scene-note-card">
-          <div class="scene-note-card__tag">Atmosphere &amp; Light</div>
-          <h3 class="scene-note-card__title">Golden Veranda Sunlight</h3>
-          <p class="scene-note-card__desc">
-            Soft afternoon light slanting past the timber pillar and tiled roof eaves across textured plaster and warm courtyard stone.
-          </p>
-        </article>
+        <div class="scene-slide-controls" aria-label="Scene slide navigation">
+          <button type="button" class="slide-control" id="scenePrev" aria-label="Previous scene">← <span>Previous</span></button>
+          <div class="scene-slide-status" aria-live="polite">
+            <span id="sceneCurrent">01</span><span class="scene-status-divider">/</span><span>03</span>
+          </div>
+          <div class="scene-slide-dots" role="group" aria-label="Choose scene">
+            <button type="button" class="scene-dot is-active" data-slide-to="0" aria-label="Go to scene 1"></button>
+            <button type="button" class="scene-dot" data-slide-to="1" aria-label="Go to scene 2"></button>
+            <button type="button" class="scene-dot" data-slide-to="2" aria-label="Go to scene 3"></button>
+          </div>
+          <button type="button" class="slide-control slide-control--next" id="sceneNext" aria-label="Next scene"><span>Next</span> →</button>
+        </div>
       </section>
     </div>
   </main>
 
-  <!-- Fullscreen Artwork Lightbox Modal -->
-  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
-    <div class="lightbox-dialog">
-      <div class="lightbox-img-wrap">
-        <img
-          id="lightboxImg"
-          class="lightbox-img"
-          src="https://placehold.co/1376x768/2b1e16/ffe7b8?text=Sunlit+Veranda+%26+Courtyard+Artwork"
-          alt="Full-resolution view of the sunlit veranda with wooden pillar, terracotta floor, brass pot, broom, potted plant, woven charpai cot with patterned quilt, cuckoo bird, and crows near pink bougainvillea"
-        />
-      </div>
-      <div class="lightbox-footer">
-        <p class="lightbox-caption" id="lightboxCaption">
-          Sunlit Indian veranda &amp; courtyard — cuckoo on the charpai with calling crows near pink bougainvillea.
-        </p>
-        <button type="button" class="lightbox-close-btn" id="closeLightboxBtn">
-          <span>Close (Esc)</span>
-        </button>
-      </div>
+  <!-- Fullscreen Artwork Lightbox -->
+  <div class="lightbox-modal" id="storyLightbox" role="dialog" aria-modal="true" aria-label="Main Story Fullscreen View">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="closeLightboxBtn">Close &times;</button>
+      <img
+        id="lightboxArtworkImg"
+        src="Gemini_Generated_Image_mskdxdmskdxdmskd_2.png"
+        alt="Main Story full screen illustration"
+      />
     </div>
   </div>
 
   <script>
     (function () {
-      'use strict';
+      try {
+        // Page switcher between Characters and Main Story
+        const tabButtons = document.querySelectorAll('.page-nav__btn');
+        const pageViews = document.querySelectorAll('.page-view');
+        const backToCharactersBtn = document.getElementById('backToCharactersBtn');
+        const goToMainStoryBtn = document.getElementById('goToMainStoryBtn');
 
-      // Embedded self-contained data URL for the provided veranda cuckoo & crows illustration
-      const EMBEDDED_COURTYARD_ARTWORK_DATA_URL =
-        'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAQABQADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+/iiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKK
+        const activatePage = (targetId) => {
+          pageViews.forEach((view) => {
+            const isTarget = view.id === targetId;
+            view.classList.toggle('is-active', isTarget);
+            view.hidden = !isTarget;
+          });
+          tabButtons.forEach((btn) => {
+            const isSelected = btn.getAttribute('data-target') === targetId;
+            btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        tabButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+            if (targetId) activatePage(targetId);
+          });
+        });
+
+        if (backToCharactersBtn) {
+          backToCharactersBtn.addEventListener('click', () => activatePage('pageCharacters'));
+        }
+        if (goToMainStoryBtn) {
+          goToMainStoryBtn.addEventListener('click', () => activatePage('pageMainStory'));
+        }
+
+        // Lightbox modal for Main Story artwork
+        const lightbox = document.getElementById('storyLightbox');
+        const openLightboxBtn = document.getElementById('openLightboxBtn');
+        const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+        const storyViewport = document.getElementById('storyViewport');
+
+        const openLightbox = () => {
+          if (lightbox) lightbox.classList.add('is-open');
+        };
+
+        const closeLightbox = () => {
+          if (lightbox) lightbox.classList.remove('is-open');
+        };
+
+        if (openLightboxBtn) openLightboxBtn.addEventListener('click', openLightbox);
+        if (storyViewport) {
+          storyViewport.addEventListener('click', openLightbox);
+          storyViewport.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              openLightbox();
+            }
+          });
+        }
+        if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeLightbox);
+        if (lightbox) {
+          lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) closeLightbox();
+          });
+        }
+
+
+        // Scene slide navigation: all scene content remains inside this HTML app.
+        const sceneSlides = Array.from(document.querySelectorAll('.scene-slide'));
+        const sceneDots = Array.from(document.querySelectorAll('.scene-dot'));
+        const sceneCurrent = document.getElementById('sceneCurrent');
+        const scenePrev = document.getElementById('scenePrev');
+        const sceneNext = document.getElementById('sceneNext');
+        let activeScene = 0;
+
+        const showScene = (index) => {
+          if (!sceneSlides.length) return;
+          const previousScene = activeScene;
+          activeScene = Math.max(0, Math.min(index, sceneSlides.length - 1));
+          const sceneChanged = activeScene !== previousScene;
+          sceneSlides.forEach((slide, i) => {
+            const active = i === activeScene;
+            slide.classList.toggle('is-active', active);
+            slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+          });
+          sceneDots.forEach((dot, i) => {
+            const active = i === activeScene;
+            dot.classList.toggle('is-active', active);
+            dot.setAttribute('aria-current', active ? 'step' : 'false');
+          });
+          if (sceneCurrent) sceneCurrent.textContent = String(activeScene + 1).padStart(2, '0');
+          if (scenePrev) scenePrev.disabled = activeScene === 0;
+          if (sceneNext) sceneNext.disabled = activeScene === sceneSlides.length - 1;
+          // Each new scene starts from the top of the page, so the slide heading is immediately visible.
+          if (sceneChanged) window.scrollTo(0, 0);
+        };
+
+        if (sceneSlides.length) {
+          sceneSlides.forEach((slide, i) => {
+            slide.setAttribute('role', 'group');
+            slide.setAttribute('aria-roledescription', 'slide');
+            slide.setAttribute('aria-label', `Scene ${i + 1} of ${sceneSlides.length}`);
+          });
+          scenePrev?.addEventListener('click', () => showScene(activeScene - 1));
+          sceneNext?.addEventListener('click', () => showScene(activeScene + 1));
+          sceneDots.forEach((dot) => dot.addEventListener('click', () => {
+            showScene(Number(dot.dataset.slideTo));
+          }));
+          showScene(0);
+        }
+
+        // Use left/right arrows for scene navigation while the Main Story page is active.
+
+        // Keyboard shortcuts: Escape closes lightbox; ArrowLeft/ArrowRight switch pages
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && lightbox && lightbox.classList.contains('is-open')) {
+            closeLightbox();
+            return;
+          }
+          if (lightbox && lightbox.classList.contains('is-open')) return;
+          const storyIsActive = document.getElementById('pageMainStory')?.classList.contains('is-active');
+          if (storyIsActive && event.key === 'ArrowRight') {
+            showScene(activeScene + 1);
+          } else if (storyIsActive && event.key === 'ArrowLeft') {
+            showScene(activeScene - 1);
+          } else if (event.key === 'ArrowRight') {
+            activatePage('pageMainStory');
+          } else if (event.key === 'ArrowLeft') {
+            activatePage('pageCharacters');
+          }
+        });
+
+        // Smooth pointer-tracked spotlight inside each character card
+        const cards = document.querySelectorAll('.character-card');
+        cards.forEach((card) => {
+          card.addEventListener('pointermove', (event) => {
+            const rect = card.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const x = ((event.clientX - rect.left) / rect.width) * 100;
+            const y = ((event.clientY - rect.top) / rect.height) * 100;
+            card.style.setProperty('--pointer-x', x.toFixed(1) + '%');
+            card.style.setProperty('--pointer-y', y.toFixed(1) + '%');
+          });
+
+          card.addEventListener('pointerleave', () => {
+            card.style.setProperty('--pointer-x', '50%');
+            card.style.setProperty('--pointer-y', '50%');
+          });
+        });
+
+        // Fallback scroll progress update for browsers without scroll-timeline support
+        const progressBar = document.getElementById('scrollProgressBar');
+        const supportsScrollTimeline =
+          typeof CSS !== 'undefined' &&
+          typeof CSS.supports === 'function' &&
+          CSS.supports('animation-timeline: scroll()');
+
+        if (progressBar && !supportsScrollTimeline) {
+          const updateProgress = () => {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+            document.documentElement.style.setProperty('--scroll-progress', ratio.toFixed(4));
+          };
+          window.addEventListener('scroll', updateProgress, { passive: true });
+          updateProgress();
+        }
+      } catch (err) {
+        // Safely guard initialization if DOM or style APIs are restricted
+      }
+    })();
+  </script>
+</body>
+</html>s
