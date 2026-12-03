@@ -616,7 +616,7 @@
       --stagger-delay: 170ms;
     }
 
-    .character-card--sreeraksha {
+    .character-card--shreeraksha {
       --card-accent: #ff2e93;
       --card-accent-rgb: 255, 46, 147;
       --stagger-delay: 230ms;
@@ -1461,7 +1461,7 @@
 
     .characters-continue-wrap {
       display: flex;
-      justify-content: center;
+      justify-content: flex-end;
       padding: clamp(2rem, 5vw, 3.5rem) 0 .5rem;
     }
     .characters-continue-btn {
@@ -1844,9 +1844,51 @@
     .quiz-btn { border:1px solid rgba(170,200,255,.2); border-radius:999px; padding:.75rem 1.15rem; color:#f3f7ff; background:rgba(255,255,255,.07); font:inherit; font-weight:800; cursor:pointer; }
     .quiz-btn.primary { color:#06101b; border:0; background:linear-gradient(110deg,#72efff,#b8a7ff); }
     .quiz-btn:disabled { opacity:.35; cursor:not-allowed; }
+
+    /* Final-question Next button reuses the Characters page button design. */
+    .quiz-controls.is-final-step { justify-content: flex-end; }
+    .quiz-controls .characters-continue-btn { margin-left: auto; }
+    .quiz-controls .characters-continue-btn span { display: inline-block; }
+    .quiz-controls .characters-continue-btn:hover span { transform: translateX(4px); }
+
+    .thank-you-page {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: clamp(2rem, 6vw, 4.5rem) 1rem;
+      animation: thankYouEnter .75s var(--ease-out-expo) both;
+    }
+    @keyframes thankYouEnter {
+      from { opacity: 0; transform: translateY(24px) scale(.97); filter: blur(8px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    .thank-you-page::before {
+      content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%;
+      left: 50%; top: 42%; transform: translate(-50%,-50%);
+      background: radial-gradient(circle, rgba(24,255,255,.16), rgba(192,76,255,.10) 48%, transparent 72%);
+      pointer-events: none; animation: thankYouGlow 4s ease-in-out infinite alternate;
+    }
+    @keyframes thankYouGlow { from { opacity: .55; scale: .85; } to { opacity: 1; scale: 1.15; } }
+    .thank-you-page > * { position: relative; z-index: 1; }
+    .thank-you-message { max-width: 620px; margin: .8rem auto 1.8rem; color: var(--text-secondary); font-size: clamp(1rem, 2vw, 1.12rem); }
+    .thank-you-score-label { color: var(--neon-cyan); font-size: .78rem; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+    .thank-you-page .quiz-score { margin: .25rem 0 .5rem; }
+    .thank-you-sparkles { display:flex; justify-content:center; gap:1.5rem; margin:1.2rem 0; color:var(--neon-cyan); font-size:1.5rem; }
+    .thank-you-sparkles span { animation: sparkleFloat 2.2s ease-in-out infinite; }
+    .thank-you-sparkles span:nth-child(2) { animation-delay: -.7s; color:var(--neon-magenta); }
+    .thank-you-sparkles span:nth-child(3) { animation-delay: -1.3s; color:var(--neon-amber); }
+    @keyframes sparkleFloat { 0%,100% { transform:translateY(0) rotate(0); opacity:.65; } 50% { transform:translateY(-9px) rotate(18deg); opacity:1; } }
+    .thank-you-restart { margin-top: 1.4rem; }
+    @media (prefers-reduced-motion: reduce) {
+      .thank-you-page, .thank-you-page::before, .thank-you-sparkles span { animation: none !important; }
+    }
     .quiz-result { text-align:center; padding:1.5rem .5rem; }
     .quiz-score { margin:.6rem 0; font-size:clamp(2.7rem,8vw,4.5rem); font-weight:950; color:#8ff1ff; }
     .quiz-result p { color:var(--text-secondary); }
+    .quiz-conclusion { animation: thankYouEnter .65s var(--ease-out-expo) both; }
+    .quiz-conclusion-actions { display:flex; justify-content:flex-end; margin-top:1.6rem; }
+    .final-thank-you-page { margin-top:clamp(3rem,7vw,5rem); }
+    .final-thank-you-note { color:var(--text-secondary); margin-top:1rem; }
     @media(max-width:600px){ .quiz-topline,.quiz-controls { flex-wrap:wrap; } .quiz-controls { justify-content:center; } .quiz-controls .quiz-btn { flex:1; } }
 
   </style>
@@ -2015,8 +2057,8 @@
           </div>
         </article>
 
-        <!-- 4. SreeRaksha -->
-        <article class="character-card character-card--sreeraksha">
+        <!-- 4. shreeraksha -->
+        <article class="character-card character-card--shreeraksha">
           <div class="card-content">
             <div class="card-top-row">
               <span class="character-index">04 &bull; Cast</span>
@@ -2028,7 +2070,7 @@
               </div>
             </div>
             <div>
-              <h2 class="character-name">SreeRaksha</h2>
+              <h2 class="character-name">ShreeRaksha</h2>
             </div>
             <div>
               <span class="character-role-label">Role</span>
@@ -2159,7 +2201,7 @@
 
       <div class="characters-continue-wrap">
         <button type="button" class="characters-continue-btn" id="goToMainStoryBtn">
-          Enter the Main Story <span aria-hidden="true">→</span>
+          Next <span aria-hidden="true">→</span>
         </button>
       </div>
     </div>
@@ -2200,7 +2242,7 @@
               </div>
 
               <div class="script-line script-line--author">
-                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <span class="script-speaker">Author &bull; ShreeRaksha</span>
                 <p class="script-text"><span class="stage-cue">(Stepping forward)</span> It’s true! My identity crisis makes me think of myself as a cat or a dog, depending on my mood.</p>
               </div>
 
@@ -2222,7 +2264,7 @@
               </div>
 
               <div class="script-line script-line--author">
-                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <span class="script-speaker">Author &bull; ShreeRaksha</span>
                 <p class="script-text"><span class="char-hl char-hl--grandmother">Grandmother</span> healed him, though he could never fly again. For the rest of his days, she kept him company by feeding him pellets of sattu—powdered chickpea—and chatting with him non-stop in his own language.</p>
               </div>
 
@@ -2247,7 +2289,7 @@
               </div>
 
               <div class="script-line script-line--author">
-                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <span class="script-speaker">Author &bull; ShreeRaksha</span>
                 <p class="script-text"><span class="stage-cue">(Covering ears)</span> Every spring, their plaintive calls got right on our nerves! There was only one way to end the conversation.</p>
               </div>
 
@@ -2264,7 +2306,7 @@
               </div>
 
               <div class="script-line script-line--author">
-                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <span class="script-speaker">Author &bull; ShreeRaksha</span>
                 <p class="script-text">Learning from <span class="char-hl char-hl--grandmother">Grandmother</span>, I began to talk cat and dog early in life. Unfortunately, only puppies and kittens could understand me—the adults usually just rolled their eyes.</p>
               </div>
 
@@ -2274,7 +2316,7 @@
               </div>
 
               <div class="script-line script-line--author">
-                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <span class="script-speaker">Author &bull; ShreeRaksha</span>
                 <p class="script-text"><span class="stage-cue">(Laughing)</span> And I still yelp in "dog" whenever my dog mock-bites me, just to savor the look of abject guilt in his eyes!</p>
               </div>
             </div>
@@ -2298,7 +2340,7 @@
               </div>
 
               <div class="script-line script-line--author">
-                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <span class="script-speaker">Author &bull; ShreeRaksha</span>
                 <p class="script-text"><span class="stage-cue">(Shuddering)</span> If a lizard lands on me, I shout in terror. My <span class="char-hl char-hl--sister">sister</span>? She gets dewy-eyed!</p>
               </div>
 
@@ -2352,7 +2394,7 @@
               </div>
 
               <div class="script-line script-line--author">
-                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <span class="script-speaker">Author &bull; ShreeRaksha</span>
                 <p class="script-text">While all the other teachers shrieked, the <span class="char-hl char-hl--headmaster">headmaster</span> looked completely baffled, having no idea what had just happened.</p>
               </div>
 
@@ -2403,7 +2445,7 @@
               </div>
 
               <div class="script-line script-line--author">
-                <span class="script-speaker">Author &bull; SreeRaksha</span>
+                <span class="script-speaker">Author &bull; ShreeRaksha</span>
                 <p class="script-text">Once, while talking to a parrot, the disgusted bird actually split her tongue in two!</p>
               </div>
 
@@ -2412,10 +2454,6 @@
                 <p class="script-text">Completely unfazed, she is currently teaching two abandoned baby chicks how to fly—by running up and down the room and flailing her arms!</p>
               </div>
 
-              <div class="script-line script-line--cuckoo">
-                <span class="script-speaker">Cuckoo &bull; Sannidhi</span>
-                <p class="script-text">Coo-oo! <span class="stage-cue">(Flaps wings wildly)</span></p>
-              </div>
             </div>
           </article>
         </div>
@@ -2460,13 +2498,33 @@
               <button class="quiz-btn primary" type="button" id="quizNext">Next question →</button>
             </div>
           </div>
-          <div class="quiz-result" id="quizResult" hidden>
-            <div class="quiz-kicker">Challenge completed</div>
-            <h3 class="quiz-title">Your Result</h3>
+          <div class="quiz-result quiz-conclusion" id="quizResult" hidden>
+            <div class="quiz-kicker">You made it to the end!</div>
+            <h3 class="quiz-title">Quiz Complete!</h3>
+            <p class="thank-you-message">You have answered all 10 questions. Here is how you did!</p>
+            <div class="thank-you-score-label">Your score</div>
             <div class="quiz-score" id="quizScore">0 / 10</div>
             <p id="quizResultMessage">Great effort!</p>
-            <button class="quiz-btn primary" type="button" id="quizRestart" style="margin-top:1.2rem">Try again ↻</button>
+            <div class="quiz-conclusion-actions">
+              <button class="characters-continue-btn" type="button" id="quizConclusionNext">Next <span aria-hidden="true">→</span></button>
+            </div>
           </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         PAGE 4: THANK YOU
+         ====================================================================== -->
+    <div id="pageThankYou" class="page-view" role="tabpanel" aria-label="Thank You" hidden>
+      <section class="quiz-section" aria-label="Thank you message">
+        <div class="quiz-card thank-you-page final-thank-you-page">
+          <div class="quiz-kicker">Seminar Group - A</div>
+          <h2 class="quiz-title">Thank You!</h2>
+          <p class="thank-you-message">Thank you for being part of our presentation. We hope you enjoyed meeting the characters, watching the story unfold, and answering the questions!</p>
+          <div class="thank-you-sparkles" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
+          <p class="final-thank-you-note">Your time and attention mean a lot to us.</p>
+          <button class="characters-continue-btn thank-you-restart" type="button" id="quizRestart">Play again <span aria-hidden="true">↻</span></button>
         </div>
       </section>
     </div>
@@ -2578,7 +2636,9 @@
           });
           if (sceneCurrent) sceneCurrent.textContent = String(activeScene + 1).padStart(2, '0');
           if (scenePrev) scenePrev.disabled = activeScene === 0;
-          if (sceneNext) sceneNext.disabled = activeScene === sceneSlides.length - 1;
+          // Keep the Next control in the navigation bar enabled on the final scene;
+          // there it advances to the Questions section instead of another scene.
+          if (sceneNext) sceneNext.disabled = false;
           // Each new scene starts from the top of the page, so the slide heading is immediately visible.
           if (sceneChanged) window.scrollTo(0, 0);
         };
@@ -2590,7 +2650,13 @@
             slide.setAttribute('aria-label', `Scene ${i + 1} of ${sceneSlides.length}`);
           });
           scenePrev?.addEventListener('click', () => showScene(activeScene - 1));
-          sceneNext?.addEventListener('click', () => showScene(activeScene + 1));
+          sceneNext?.addEventListener('click', () => {
+            if (activeScene === sceneSlides.length - 1) {
+              activatePage('pageQuiz');
+            } else {
+              showScene(activeScene + 1);
+            }
+          });
           sceneDots.forEach((dot) => dot.addEventListener('click', () => {
             showScene(Number(dot.dataset.slideTo));
           }));
@@ -2645,8 +2711,10 @@
         const quizFeedback = document.getElementById('quizFeedback');
         const quizPrev = document.getElementById('quizPrev');
         const quizNext = document.getElementById('quizNext');
+        const quizControls = document.querySelector('.quiz-controls');
         const quizScore = document.getElementById('quizScore');
         const quizResultMessage = document.getElementById('quizResultMessage');
+        const quizConclusionNext = document.getElementById('quizConclusionNext');
         let quizIndex = 0;
         const quizAnswers = Array(quizQuestions.length).fill(null);
         const quizLetters = ['A','B','C','D'];
@@ -2689,12 +2757,16 @@
             quizFeedback.className = 'quiz-feedback bad';
           }
           quizPrev.disabled = quizIndex === 0;
-          quizNext.textContent = quizIndex === quizQuestions.length - 1 ? 'Finish quiz ✓' : 'Next question →';
+          const isFinalQuestion = quizIndex === quizQuestions.length - 1;
+          quizNext.textContent = isFinalQuestion ? 'Next' : 'Next question →';
+          quizNext.className = isFinalQuestion ? 'characters-continue-btn' : 'quiz-btn primary';
+          quizControls?.classList.toggle('is-final-step', isFinalQuestion);
         };
         const finishQuiz = () => {
           const score = quizAnswers.reduce((total, answer, i) => total + (answer === quizQuestions[i].a ? 1 : 0), 0);
           quizQuestionView.hidden = true;
           quizResult.hidden = false;
+          quizResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
           quizScore.textContent = `${score} / ${quizQuestions.length}`;
           quizResultMessage.textContent = score === 10 ? 'Perfect score! You remembered every scene detail.' : score >= 7 ? 'Excellent work! You understood the story very well.' : score >= 4 ? 'Good effort! Review the scenes and try again.' : 'Keep practising — reread the scenes and give it another try.';
         };
@@ -2704,8 +2776,14 @@
           if (quizIndex === quizQuestions.length - 1) finishQuiz();
           else { quizIndex++; renderQuiz(); }
         });
+        quizConclusionNext?.addEventListener('click', () => activatePage('pageThankYou'));
         document.getElementById('quizRestart')?.addEventListener('click', () => {
-          quizAnswers.fill(null); quizIndex = 0; quizResult.hidden = true; quizQuestionView.hidden = false; renderQuiz();
+          quizAnswers.fill(null);
+          quizIndex = 0;
+          quizResult.hidden = true;
+          quizQuestionView.hidden = false;
+          renderQuiz();
+          activatePage('pageQuiz');
         });
         renderQuiz();
 
